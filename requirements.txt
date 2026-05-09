@@ -1,0 +1,14 @@
+pandas
+numpy
+scikit-learn
+xgboost
+shap
+fairlearn
+aequitas
+streamlit
+plotly
+fpdf2
+matplotlib
+seaborn
+jupyter
+ipykernel

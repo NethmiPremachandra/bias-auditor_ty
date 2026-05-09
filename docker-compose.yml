@@ -1,0 +1,29 @@
+# Before running, download the two data files and place them in data/raw/:
+#
+#   COMPAS:
+#     https://github.com/propublica/compas-analysis/raw/master/compas-scores-two-years.csv
+#     -> data/raw/compas-scores-two-years.csv
+#
+#   UCI Adult Income:
+#     https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data
+#     -> data/raw/adult.data
+#
+# Then run:
+#   docker compose up --build
+
+version: "3.9"
+
+services:
+  bias-auditor:
+    image: python:3.10-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+      - ./data/raw:/app/data/raw
+    ports:
+      - "8501:8501"
+    command: >
+      bash -c "pip install --no-cache-dir -r requirements.txt &&
+               streamlit run app/dashboard.py
+               --server.port=8501
+               --server.address=0.0.0.0"
